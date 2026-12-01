@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "name": "用过纠错的关卡评价降为成画",
+  "players": 1,
+  "path": "?lv=ch1-p1",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-0"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "btn-check"
+        }
+      },
+      "expect": {
+        "state": {
+          "level.checksLeft": 1
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "btn-undo"
+        }
+      },
+      "expect": {
+        "state": {
+          "level.cells": "000000000"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-3"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-4"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-5"
+        }
+      },
+      "expect": {
+        "visible": [
+          {
+            "testId": "overlay"
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "visible": [
+          {
+            "testId": "reveal-rating"
+          }
+        ],
+        "state": {
+          "rating": "成画"
+        }
+      }
+    }
+  ]
+}

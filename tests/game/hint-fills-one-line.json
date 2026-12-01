@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "name": "墨引揭示一整列并消耗一次机会",
+  "players": 1,
+  "path": "?lv=ch1-p1",
+  "steps": [
+    {
+      "expect": {
+        "state": {
+          "level.hintsLeft": 2
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "btn-hint"
+        }
+      },
+      "expect": {
+        "state": {
+          "level.hintsLeft": 1,
+          "level.cells": "200100200"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "nodes": [
+    {
+      "id": "doc-main",
+      "type": "document",
+      "title": "《墨织》主设计文档",
+      "description": "玩法、操作、关卡结构、视觉方向、程序化美术与音频方案、技术与完成定义。",
+      "data": {
+        "documentId": "main-design"
+      }
+    },
+    {
+      "id": "tbl-levels",
+      "type": "table",
+      "title": "关卡表 · 18 关",
+      "description": "四章十八关的题名、尺寸、题跋与关卡 ID，与 src/game/levels.json 一一对应。",
+      "data": {
+        "tableId": "level-list"
+      }
+    },
+    {
+      "id": "txt-note",
+      "type": "text",
+      "title": "素材说明",
+      "description": "记录本轮素材约束与替代方案，便于后续接入生成模型时替换。",
+      "data": {
+        "text": "本机未配置图像/音频生成模型，也未启用素材库来源，因此首版全部美术与音效为程序化生成：宣纸肌理、墨块晕染、远山、印章、毛笔横皴均由 Canvas 2D 绘制；落墨、点沙、织完、通关、界面点击音效由 Web Audio 合成。若后续接入生成模型，可替换的优先级：① 首页水墨远山底图 ② 四章的章节插画 ③ 一张古琴环境音循环。程序化版本保留为无网络时的后备。",
+        "instruction": "Summarize the art and audio asset constraint for this project."
+      }
+    },
+    {
+      "id": "img-icon",
+      "type": "asset",
+      "title": "应用图标 · 朱印「墨织」",
+      "description": "TapTap 商店与桌面图标用的 512×512 素材：与游戏名一致，缩到 48px 仍可辨认。",
+      "data": {
+        "assetId": "icon-512",
+        "mediaType": "image"
+      }
+    }
+  ],
+  "edges": [],
+  "id": "88312a8a-1c18-48fb-bedc-0cebf07f8890"
+}

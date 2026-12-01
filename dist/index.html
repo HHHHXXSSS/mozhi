@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#efe7d7" />
+    <title>墨织 · 数织水墨解谜</title>
+    <script type="module" crossorigin src="./assets/index-BGh_8DAO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ug8MYO3E.css">
+  </head>
+  <body>
+    <canvas id="backdrop" aria-hidden="true"></canvas>
+
+    <div id="app">
+      <section class="screen" data-screen="home">
+        <div class="home">
+          <p class="eyebrow">数织 · 九十八品</p>
+          <h1 class="brand">墨织</h1>
+          <canvas class="brand-rule" data-rule aria-hidden="true"></canvas>
+          <p class="tagline">一笔一画，织出山水</p>
+          <div class="home-actions">
+            <button class="btn btn-primary" data-action="continue" data-testid="btn-continue" id="continue-btn">起笔</button>
+            <div class="home-row">
+              <button class="btn btn-ghost" data-action="select" data-testid="btn-select">选关</button>
+              <button class="btn btn-ghost" data-action="gallery" data-testid="btn-gallery">画谱</button>
+            </div>
+          </div>
+          <p class="home-progress" id="home-progress">已完 0 / 18</p>
+        </div>
+        <canvas class="seal home-seal" data-seal aria-hidden="true"></canvas>
+        <button class="sound-btn tutorial-btn" data-action="tutorial" aria-label="新手教程">教程</button>
+        <button class="sound-btn" data-action="sound" aria-label="音效开关">
+          <span id="sound-glyph">音</span>
+        </button>
+      </section>
+
+      <section class="screen" data-screen="select">
+        <header class="page-head">
+          <button class="icon-btn" data-action="home" aria-label="返回封面">‹</button>
+          <h2>选关</h2>
+          <span class="page-note" id="select-note">0 / 18</span>
+        </header>
+        <div class="scroll" id="chapter-list"></div>
+      </section>
+
+      <section class="screen" data-screen="gallery">
+        <header class="page-head">
+          <button class="icon-btn" data-action="home" aria-label="返回封面">‹</button>
+          <h2>画谱</h2>
+          <span class="page-note" id="gallery-note">0 幅</span>
+        </header>
+        <div class="scroll">
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="play">
+        <header class="hud-top">
+          <div class="hud-row">
+            <button class="icon-btn" data-action="back" data-testid="btn-back" aria-label="返回选关">‹</button>
+            <div class="hud-title">
+              <span class="hud-chapter" id="hud-chapter">一 · 初笔</span>
+              <h2 id="hud-level" data-testid="hud-level">伞</h2>
+            </div>
+            <div class="hud-stats">
+              <span id="hud-time" data-testid="hud-time">00:00</span>
+            </div>
+          </div>
+          <p class="hud-note" id="hud-note" data-testid="hud-note" hidden></p>
+          <p class="toast" id="toast" data-testid="toast" hidden></p>
+          <div class="coach" id="coach" data-testid="coach" hidden>
+            <div class="coach-head">
+              <span class="coach-tag">教程</span>
+              <span class="coach-step" id="coach-step">一 / 四</span>
+              <button class="coach-skip" id="coach-skip" data-testid="coach-skip" data-action="skip-tutorial">跳过</button>
+            </div>
+            <p class="coach-text" id="coach-text" data-testid="coach-text"></p>
+          </div>
+        </header>
+
+        <div class="board-wrap" id="board-wrap">
+          <canvas id="board"></canvas>
+          <div class="cell-layer" id="cell-layer" role="grid" aria-label="棋盘"></div>
+        </div>
+
+        <footer class="hud-bottom">
+          <div class="brush-group" role="group" aria-label="笔型">
+            <button class="mode-btn is-on" data-testid="mode-ink" data-mode="ink">落墨</button>
+            <button class="mode-btn" data-testid="mode-sand" data-mode="sand">点沙</button>
+          </div>
+          <div class="hud-actions">
+            <button class="tool-btn" data-testid="btn-undo" data-action="undo">悔笔</button>
+            <button class="tool-btn" data-testid="btn-check" data-action="check">纠错<i id="check-count">3</i></button>
+            <button class="tool-btn" data-testid="btn-hint" data-action="hint">墨引<i id="hint-count">3</i></button>
+            <button class="tool-btn" data-testid="btn-reset" data-action="reset">重来</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <div class="overlay" id="overlay" data-testid="overlay" hidden>
+      <div class="reveal-card">
+        <canvas class="reveal-seal" data-seal-reveal aria-hidden="true"></canvas>
+        <p class="reveal-kicker">画成</p>
+        <h2 class="reveal-title" id="reveal-title" data-testid="reveal-title">伞</h2>
+        <canvas class="reveal-art" id="reveal-art"></canvas>
+        <p class="reveal-poem" id="reveal-poem">一伞烟雨</p>
+        <div class="reveal-meta">
+          <span class="reveal-rating" id="reveal-rating" data-testid="reveal-rating">完璧</span>
+          <span class="reveal-sep"></span>
+          <span id="reveal-time">01:24</span>
+          <span class="reveal-sep"></span>
+          <span id="reveal-wrong">误笔 0</span>
+        </div>
+        <div class="reveal-actions">
+          <button class="btn btn-primary" data-action="next" data-testid="reveal-next" id="reveal-next">下一幅</button>
+          <button class="btn btn-ghost" data-action="reveal-select" data-testid="reveal-select">选关</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

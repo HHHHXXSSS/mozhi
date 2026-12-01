@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "name": "窄屏手机尺寸下棋盘与工具按钮仍然可操作",
+  "players": 1,
+  "path": "?lv=ch3-4",
+  "viewports": [{ "width": 320, "height": 568 }],
+  "steps": [
+    {
+      "expect": { "visible": [{ "testId": "cell-0" }], "state": { "level.id": "ch3-4", "level.width": 10 } }
+    },
+    {
+      "action": { "type": "click", "target": { "testId": "cell-99" } },
+      "expect": { "state": { "level.cells": { "contains": "1" } } }
+    },
+    {
+      "action": { "type": "click", "target": { "testId": "btn-check" } },
+      "expect": { "state": { "level.checksLeft": 2 } }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "name": "落错墨时棋盘不提示，纠错才会用朱砂标出并消耗一次机会",
+  "players": 1,
+  "path": "?lv=ch1-p1",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-0"
+        }
+      },
+      "expect": {
+        "hidden": [
+          {
+            "testId": "toast"
+          }
+        ],
+        "state": {
+          "level.wrong": 1,
+          "level.marked": 0,
+          "level.checksLeft": 2
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "btn-check"
+        }
+      },
+      "expect": {
+        "visible": [
+          {
+            "testId": "toast"
+          }
+        ],
+        "state": {
+          "level.marked": {
+            "gte": 1
+          },
+          "level.checksLeft": 1
+        }
+      }
+    }
+  ]
+}

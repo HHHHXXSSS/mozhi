@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "assets": {
+    "icon-512": {
+      "name": "《墨织》应用图标",
+      "path": "icon-512.png",
+      "description": "512×512 应用图标：宣纸底、朱砂印框、竖排楷体「墨织」。由 scripts/make-icon.py 生成。"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "name": "切到点沙后落下的记号不会被当成墨",
+  "players": 1,
+  "path": "?lv=ch1-p1",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "mode-sand"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-0"
+        }
+      },
+      "expect": {
+        "state": {
+          "level.cells": "200000000",
+          "level.wrong": 0,
+          "level.solved": false
+        }
+      }
+    }
+  ]
+}

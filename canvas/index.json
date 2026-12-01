@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "boards": [
+    {
+      "id": "88312a8a-1c18-48fb-bedc-0cebf07f8890",
+      "name": "墨织 · 设计台"
+    }
+  ],
+  "documents": [
+    {
+      "id": "main-design",
+      "title": "《墨织》主设计文档"
+    }
+  ],
+  "tables": [
+    {
+      "id": "level-list",
+      "title": "关卡表"
+    }
+  ],
+  "mainDocumentId": "main-design"
+}

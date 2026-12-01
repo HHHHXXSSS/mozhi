@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "name": "悔笔可以撤回落墨，没有笔迹时不可用",
+  "players": 1,
+  "path": "?lv=ch1-p1",
+  "steps": [
+    {
+      "expect": {
+        "disabled": [
+          {
+            "testId": "btn-undo"
+          }
+        ]
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-4"
+        }
+      },
+      "expect": {
+        "enabled": [
+          {
+            "testId": "btn-undo"
+          }
+        ],
+        "state": {
+          "level.cells": "020010020"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "btn-undo"
+        }
+      },
+      "expect": {
+        "disabled": [
+          {
+            "testId": "btn-undo"
+          }
+        ],
+        "state": {
+          "level.cells": "000000000"
+        }
+      }
+    }
+  ]
+}

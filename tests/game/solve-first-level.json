@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "name": "落墨三格即可画成第一关并得到评价",
+  "players": 1,
+  "path": "?lv=ch1-p1",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-3"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-4"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-5"
+        }
+      },
+      "expect": {
+        "state": {
+          "level.cells": "222111222"
+        }
+      }
+    },
+    {
+      "expect": {
+        "visible": [
+          {
+            "testId": "overlay"
+          },
+          {
+            "testId": "reveal-title"
+          },
+          {
+            "testId": "reveal-rating"
+          }
+        ],
+        "state": {
+          "level.solved": true,
+          "overlay": true,
+          "done": 1
+        }
+      }
+    }
+  ]
+}

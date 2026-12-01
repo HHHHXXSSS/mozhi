@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "教程只接受指定格子，做完一步才进下一步",
+  "players": 1,
+  "path": "?lv=ch1-1&tutorial=1",
+  "steps": [
+    {
+      "expect": {
+        "visible": [
+          {
+            "testId": "coach"
+          }
+        ],
+        "state": {
+          "level.cells": "0000000000000000000000000",
+          "tutorial.step": 0,
+          "tutorial.total": 4,
+          "tutorial.text": {
+            "contains": "5"
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-0"
+        }
+      },
+      "expect": {
+        "state": {
+          "level.cells": "0000000000000000000000000",
+          "tutorial.step": 0
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-10"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-11"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-12"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-13"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-14"
+        }
+      },
+      "expect": {
+        "state": {
+          "tutorial.step": 1,
+          "tutorial.text": {
+            "contains": "点沙"
+          }
+        }
+      }
+    }
+  ]
+}

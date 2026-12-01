@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "name": "画成后可以接着进入下一关",
+  "players": 1,
+  "path": "?lv=ch1-p1",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-3"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-4"
+        }
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "cell-5"
+        }
+      },
+      "expect": {
+        "visible": [
+          {
+            "testId": "reveal-next"
+          }
+        ]
+      }
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": {
+          "testId": "reveal-next"
+        }
+      },
+      "expect": {
+        "hidden": [
+          {
+            "testId": "overlay"
+          }
+        ],
+        "state": {
+          "level.id": "ch1-p2",
+          "level.solved": false,
+          "done": 1
+        }
+      }
+    }
+  ]
+}
